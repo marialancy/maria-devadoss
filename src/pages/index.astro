@@ -1,0 +1,189 @@
+---
+import Base from '../layouts/Base.astro';
+import Thumb from '../components/Thumb.astro';
+import { profile, highlights, projects, experience, skills } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base
+  title="Maria Devadoss | Senior Frontend Engineer"
+  description="Maria Devadoss is a senior frontend engineer building AI-assisted editors and web apps at HubSpot, previously JSTOR and Snap Finance."
+>
+  <div id="prog" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top">{profile.name}</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a class="l" href="#work">Projects</a></li>
+          <li><a class="l" href="#experience">Experience</a></li>
+          <li><a class="l" href="#skills">Skills</a></li>
+          <li><a class="l" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <span class="hand">hello, I'm Maria</span>
+        <h1>I build fast, <span class="u">accessible<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 4, 70 17, 105 9 S 170 6, 197 11"/></svg></span> web apps, from editors to AI assistants.</h1>
+        <p class="role">{profile.role.toUpperCase()}</p>
+        <p class="pitch">{profile.pitch}</p>
+        <div class="cta">
+          <a class="btn p" href="#work">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <div class="frame">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="stage" id="stage" data-photo={`${base}/maria.jpg`} role="img" aria-label="Portrait of Maria shown half as a pencil sketch and half in colour">
+            <canvas id="sketchLayer" width="480" height="559"></canvas>
+            <canvas id="colorLayer" width="480" height="559"></canvas>
+          </div>
+          <figcaption class="cap hand">photo → pencil sketch</figcaption>
+        </div>
+        <div class="slider">
+          <label for="cut">Sketch</label>
+          <input id="cut" type="range" min="0" max="100" value="50" />
+          <span>Colour</span>
+        </div>
+        <div class="slider">
+          <label for="pen">Pencil</label>
+          <input id="pen" type="range" min="1" max="8" step="0.5" value="3" />
+          <span>Dark</span>
+        </div>
+      </figure>
+    </div>
+
+    <div class="stats" aria-label="Highlights">
+      {highlights.map((h) => (
+        <div><b>{h.value}</b><span>{h.label}</span></div>
+      ))}
+    </div>
+
+    <section id="work">
+      <div class="sec-head"><h2>Projects</h2><span class="hand">built, and still building</span></div>
+      <div class="grid">
+        {projects.map((p) => {
+          const Tag = p.href ? 'a' : 'div';
+          return (
+            <Tag class="card" href={p.href} target={p.href ? '_blank' : undefined} rel={p.href ? 'noopener' : undefined}>
+              <span class:list={['status', { live: p.status === 'live' }]}>{p.status === 'live' ? 'Live' : 'Coming soon'}</span>
+              <Thumb kind={p.thumb} />
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </Tag>
+          );
+        })}
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-head"><h2>Experience</h2><span class="hand">newest first</span></div>
+      <ol class="tl">
+        {experience.map((job) => (
+          <li>
+            <span class="when">{job.when.toUpperCase()}</span>
+            <h3>{job.title} <span>{job.company}</span></h3>
+            <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Skills</h2><span class="hand">the toolbox</span></div>
+      <div class="skills">
+        {skills.map((g) => (
+          <div>
+            <h3>{g.group.toUpperCase()}</h3>
+            <div class="chips">{g.items.map((i) => <span class="chip">{i}</span>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="c-grid">
+        <div>
+          <span class="hand">let's talk</span>
+          <h2>Have something worth building?</h2>
+          <p>I'm open to conversations about frontend, AI-assisted editing and design systems.</p>
+        </div>
+        <div class="note">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="links">
+            <span><b>Email</b> <a href={`mailto:${profile.email}`}>{profile.email}</a></span>
+            <a href={profile.linkedin} rel="noopener"><b>LinkedIn</b> {profile.linkedinLabel}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© {new Date().getFullYear()} {profile.name}</div></footer>
+
+  <script>
+    import { toGray, renderSketch } from '../scripts/sketch';
+
+    // scroll progress line
+    const prog = document.getElementById('prog')!;
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      prog.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // theme toggle
+    const root = document.documentElement;
+    const btn = document.getElementById('theme')!;
+    const isDark = () => {
+      const t = root.getAttribute('data-theme');
+      return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+    const label = () => (btn.textContent = isDark() ? 'Light mode' : 'Dark mode');
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch {}
+      label();
+    });
+    label();
+
+    // hero portrait: colour layer + pencil-sketch layer
+    const stage = document.getElementById('stage') as HTMLElement;
+    const col = document.getElementById('colorLayer') as HTMLCanvasElement;
+    const sk = document.getElementById('sketchLayer') as HTMLCanvasElement;
+    const cut = document.getElementById('cut') as HTMLInputElement;
+    const pen = document.getElementById('pen') as HTMLInputElement;
+    const W = col.width, H = col.height;
+    const cctx = col.getContext('2d')!;
+    const sctx = sk.getContext('2d')!;
+    let gray: Float32Array | null = null;
+    const draw = () => gray && renderSketch(sctx, gray, W, H, Number(pen.value));
+    const apply = (v: number | string) => (col.style.clipPath = `inset(0 0 0 ${v}%)`);
+    apply(50);
+
+    const img = new Image();
+    img.onload = () => {
+      cctx.drawImage(img, 0, 0, W, H);
+      gray = toGray(cctx.getImageData(0, 0, W, H).data);
+      draw();
+    };
+    img.src = stage.dataset.photo!;
+
+    pen.addEventListener('input', draw);
+    cut.addEventListener('input', () => apply(cut.value));
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const v = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      cut.value = String(v);
+      apply(v);
+    });
+  </script>
+</Base>
