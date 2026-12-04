@@ -24,15 +24,36 @@ export type Project = {
   tags: string[];
   href?: string; // set once the project is live
   thumb: 'sketch' | 'editor' | 'chat' | 'chart' | 'pdf';
+  image?: string; // screenshot in public/projects/, replaces the line drawing
 };
 
 export const projects: Project[] = [
   {
     title: 'Photo to Pencil Sketch',
     description: 'Turn any photo into a pencil drawing. Runs fully in your browser, nothing is uploaded.',
-    status: 'soon',
-    tags: ['Canvas', 'WebAssembly'],
+    status: 'live',
+    tags: ['Canvas', 'Web Workers', 'TypeScript'],
     thumb: 'sketch',
+    image: 'projects/pencil-sketcher.png',
+    href: 'https://marialancy.github.io/pencil-sketcher/',
+  },
+  {
+    title: 'Compound Interest Calculator',
+    description: 'See how savings grow over time with adjustable rate, term and contributions.',
+    status: 'live',
+    tags: ['JavaScript', 'Charts'],
+    thumb: 'chart',
+    image: 'projects/compound-interest.png',
+    href: 'https://marialancy.github.io/compound-interest-calculator/',
+  },
+  {
+    title: 'PDF Toolkit',
+    description: 'Read, search, organize, merge, split, convert and annotate PDFs. Everything stays on your device.',
+    status: 'live',
+    tags: ['pdf.js', 'pdf-lib', 'TypeScript'],
+    thumb: 'pdf',
+    image: 'projects/pdf-toolkit.png',
+    href: 'https://marialancy.github.io/pdf-toolkit/',
   },
   {
     title: 'AI Page Editor',
@@ -47,22 +68,6 @@ export const projects: Project[] = [
     status: 'soon',
     tags: ['pdf.js', 'Transformers.js'],
     thumb: 'chat',
-  },
-  {
-    title: 'PDF Viewer',
-    description: 'Open and read PDF files right in the browser, built on pdf.js.',
-    status: 'live',
-    tags: ['pdf.js', 'JavaScript'],
-    thumb: 'pdf',
-    href: 'https://github.com/marialancy/pdf-viewer-using-pdfjs',
-  },
-  {
-    title: 'Compound Interest Calculator',
-    description: 'See how savings grow over time with adjustable rate, term and contributions.',
-    status: 'live',
-    tags: ['JavaScript', 'Charts'],
-    thumb: 'chart',
-    href: 'https://github.com/marialancy/compound-interest-calculator',
   },
 ];
 

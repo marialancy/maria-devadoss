@@ -1,10 +1,12 @@
 ---
-// Placeholder line drawings for project cards. Swap for real screenshots once projects are live.
-interface Props { kind: 'sketch' | 'editor' | 'chat' | 'chart' | 'pdf' }
-const { kind } = Astro.props;
+// Project card picture: a screenshot when `image` is set, otherwise a placeholder line drawing.
+interface Props { kind: 'sketch' | 'editor' | 'chat' | 'chart' | 'pdf'; image?: string; alt?: string }
+const { kind, image, alt = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <div class="thumb">
-  {kind === 'sketch' && (
+  {image && <img src={`${base}/${image}`} alt={alt} width="900" height="563" loading="lazy" />}
+  {!image && kind === 'sketch' && (
     <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="18" width="70" height="74"/><circle class="hl" cx="125" cy="45" r="24"/><path d="M100 92 L130 70 L150 85 L180 60"/><line x1="30" y1="30" x2="80" y2="30"/></svg>
   )}
   {kind === 'editor' && (
