@@ -4,7 +4,7 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}/og.png`, Astro.site);
+const ogImage = new URL(`${base}/og.jpg`, Astro.site);
 ---
 <!DOCTYPE html>
 <html lang="en">
