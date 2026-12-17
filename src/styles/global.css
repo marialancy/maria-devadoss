@@ -370,3 +370,5 @@ html:root:root :is(#experience,#work,#skills){padding-top:88px;background-image:
 html:root:root #experience{border-top:0;border-bottom:0}
 html:root:root #skills{margin-top:28px}
 @media (max-width:700px){html:root:root #skills{margin-top:20px}}
+/* paper texture as pre-rendered images (much cheaper to scroll than live SVG filters) */
+html:root:root body{background-color:var(--bg);background-image:url(/maria-devadoss/paper-b.jpg),url(/maria-devadoss/paper-a.jpg);background-size:1300px 1300px,1000px 1000px;background-blend-mode:multiply,normal}
