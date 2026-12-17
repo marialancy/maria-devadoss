@@ -356,3 +356,17 @@ html:root:root .contact h2::before{content:"";display:block;width:50px;height:50
 
 /* paper stains: softened */
 html:root:root{--stain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Cfilter%20id%3D%22s%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.0111111%22%20numOctaves%3D%224%22%20seed%3D%227%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.5%20%200%200%200%200%20.32%20%200%200%200%200%20.1%20%200%200%200%200.62%20-0.26%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23s%29%22%2F%3E%3C%2Fsvg%3E");--bg-2:rgba(120,80,25,.06)}
+/* tighter spacing between sections */
+html:root:root .hero{padding-bottom:12px}
+html:root:root section{padding-top:74px;padding-bottom:4px}
+html:root:root #work{padding-top:72px}
+html:root:root #experience{margin-top:32px;padding-bottom:44px}
+html:root:root #skills{padding-bottom:36px}
+html:root:root .contact{margin-top:16px;padding:60px 0}
+@media (max-width:700px){html:root:root .hero{padding-bottom:4px}html:root:root #experience{margin-top:24px;padding-bottom:36px}html:root:root #skills{padding-bottom:28px}html:root:root .contact{margin-top:12px;padding:48px 0}}
+html:root:root #work{padding-bottom:18px}
+/* quill ornament on the rule above each section */
+html:root:root :is(#experience,#work,#skills){padding-top:88px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2738%27%20height%3D%2724%27%20viewBox%3D%270%200%2038%2024%27%3E%3Cg%20fill%3D%27%237A2E24%27%3E%3Cpath%20d%3D%27M35%201.5C28%201.5%2018.5%204.5%2013.5%2011.5%2011.5%2014.4%2010.3%2017%209.6%2019.2%2014%2018.2%2019.5%2016.4%2024%2013.2%2029.6%209.2%2033%205.2%2035%201.5Z%27%20fill-opacity%3D%27.82%27%2F%3E%3Ccircle%20cx%3D%273.2%27%20cy%3D%2722%27%20r%3D%271.3%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M35%201.5%204.5%2021%27%20stroke%3D%27%237A2E24%27%20stroke-width%3D%271.1%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%2F%3E%3Cpath%20d%3D%27M22%206.6%2017.4%2012.4M27.6%204.4%2021.4%2011.2M16%209.2%2012.4%2014.4%27%20stroke%3D%27%23EBDBB0%27%20stroke-width%3D%27.8%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27%20opacity%3D%27.75%27%2F%3E%3C%2Fsvg%3E"),linear-gradient(90deg,rgba(46,32,20,.55) 0 calc(50% - 40px),transparent calc(50% - 40px) calc(50% + 40px),rgba(46,32,20,.55) calc(50% + 40px) 100%);background-position:center 0,0 11px;background-size:38px 24px,100% 2px;background-repeat:no-repeat}
+html:root:root #experience{border-top:0;border-bottom:0}
+html:root:root #skills{margin-top:28px}
+@media (max-width:700px){html:root:root #skills{margin-top:20px}}

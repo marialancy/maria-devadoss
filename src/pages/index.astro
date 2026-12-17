@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Thumb from '../components/Thumb.astro';
-import { profile, highlights, projects, experience, skills } from '../data/site';
+import { profile, projects, experience, skills } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base
@@ -13,8 +13,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <a class="logo" href="#top">{profile.name}</a>
       <nav aria-label="Main">
         <ul>
-          <li><a class="l" href="#work">Projects</a></li>
           <li><a class="l" href="#experience">Experience</a></li>
+          <li><a class="l" href="#work">Projects</a></li>
           <li><a class="l" href="#skills">Skills</a></li>
           <li><a class="l" href="#contact">Contact</a></li>
         </ul>
@@ -55,11 +55,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </figure>
     </div>
 
-    <div class="stats" aria-label="Highlights">
-      {highlights.map((h) => (
-        <div><b>{h.value}</b><span>{h.label}</span></div>
-      ))}
-    </div>
+
+    <section id="experience">
+      <div class="sec-head"><h2>Experience</h2></div>
+      <ol class="tl">
+        {experience.map((job) => (
+          <li>
+            <div class="side"><span class="when">{job.when.toUpperCase()}</span><span class="co">{job.company}</span></div>
+            <h3>{job.title}</h3>
+            <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
 
     <section id="work">
       <div class="sec-head"><h2>Projects</h2></div>
@@ -78,19 +86,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           );
         })}
       </div>
-    </section>
-
-    <section id="experience">
-      <div class="sec-head"><h2>Experience</h2></div>
-      <ol class="tl">
-        {experience.map((job) => (
-          <li>
-            <div class="side"><span class="when">{job.when.toUpperCase()}</span><span class="co">{job.company}</span></div>
-            <h3>{job.title}</h3>
-            <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
-          </li>
-        ))}
-      </ol>
     </section>
 
     <section id="skills">
