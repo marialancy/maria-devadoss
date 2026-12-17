@@ -114,5 +114,4 @@ export const skills = [
   { group: 'Frameworks', items: ['React', 'Angular', 'Vue.js'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'Python'] },
   { group: 'Testing & quality', items: ['Playwright', 'Jest', 'WCAG'] },
-  { group: 'Monitoring & data', items: ['Sentry', 'New Relic', 'Grafana', 'Amplitude', 'Databricks'] },
 ];
