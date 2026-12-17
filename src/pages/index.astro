@@ -85,8 +85,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ol class="tl">
         {experience.map((job) => (
           <li>
-            <span class="when">{job.when.toUpperCase()}</span>
-            <h3>{job.title} <span>{job.company}</span></h3>
+            <div class="side"><span class="when">{job.when.toUpperCase()}</span><span class="co">{job.company}</span></div>
+            <h3>{job.title}</h3>
             <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
           </li>
         ))}
@@ -106,16 +106,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section id="contact" class="contact">
+      <div class="flyer" aria-hidden="true"><svg class="owl" width="120" height="84" viewBox="0 0 120 84"><g class="wing wl"><path d="M44 30C30 14 12 12 2 20c10 2 16 8 20 20 6-4 14-8 22-10z" fill="#C9B07A"/></g><g class="wing wr"><path d="M76 30C90 14 108 12 118 20c-10 2-16 8-20 20-6-4-14-8-22-10z" fill="#C9B07A"/></g><ellipse cx="60" cy="40" rx="17" ry="22" fill="#E8D6A8"/><path d="M46 22l4-12 7 8h6l7-8 4 12c1 8-4 13-14 13s-15-5-14-13z" fill="#E8D6A8"/><circle cx="53" cy="24" r="4" fill="#3A2618"/><circle cx="67" cy="24" r="4" fill="#3A2618"/><circle cx="53" cy="24" r="1.8" fill="#E0B45C"/><circle cx="67" cy="24" r="1.8" fill="#E0B45C"/><path d="M58 28l2 5 2-5z" fill="#E0B45C"/><line x1="60" y1="60" x2="60" y2="70" stroke="#C9B07A"/><rect x="50" y="70" width="20" height="13" rx="1.5" fill="#F7EBCB" stroke="#A98B55"/><circle cx="60" cy="76" r="3.2" fill="#7A2E24"/></svg></div>
       <div class="c-grid">
         <div>
           <h2>Have something worth building?</h2>
           <p>I'm open to conversations about frontend, AI-assisted editing and design systems.</p>
         </div>
-        <div class="note">
-          <div class="links">
+        <div class="ticket">
+          <div class="main"><div class="links">
             <span><b>Email</b> <a href={`mailto:${profile.email}`}>{profile.email}</a></span>
             <a href={profile.linkedin} rel="noopener"><b>LinkedIn</b> {profile.linkedinLabel}</a>
-          </div>
+          </div></div>
+          <div class="stub" aria-hidden="true"></div>
         </div>
       </div>
     </section>

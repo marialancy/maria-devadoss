@@ -84,7 +84,7 @@ export const experience = [
   },
   {
     when: 'May 2023 – Jan 2026',
-    title: 'Senior Software Engineer',
+    title: 'Senior Software Engineer, UI',
     company: 'ITHAKA, JSTOR',
     bullets: [
       'Shipped features in a Module Federation micro-frontend setup across React and Vue, used by millions.',
