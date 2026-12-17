@@ -8,7 +8,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   title="Maria Devadoss | Senior Frontend Engineer"
   description="Maria Devadoss is a senior frontend engineer building AI-assisted editors and web apps at HubSpot, previously JSTOR and Snap Finance."
 >
-  <div id="prog" aria-hidden="true"></div>
   <header class="nav">
     <div class="wrap">
       <a class="logo" href="#top">{profile.name}</a>
@@ -27,10 +26,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <main class="wrap" id="top">
     <div class="hero">
       <div>
-        <span class="hand">hello, I'm Maria</span>
-        <h1>I build fast, <span class="u">accessible<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 4, 70 17, 105 9 S 170 6, 197 11"/></svg></span> web apps, from editors to AI assistants.</h1>
+        <h1>I build fast, accessible web apps, from editors to AI assistants.</h1>
         <p class="role">{profile.role.toUpperCase()}</p>
-        <p class="pitch">{profile.pitch}</p>
+        <p class="pitch"><em>Senior frontend engineer</em>{profile.pitch.replace(/^Senior frontend engineer/, '')}</p>
         <div class="cta">
           <a class="btn p" href="#work">See my projects</a>
           <a class="btn" href="#contact">Get in touch</a>
@@ -38,12 +36,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
       <figure class="portrait">
         <div class="frame">
-          <span class="tape" aria-hidden="true"></span>
           <div class="stage" id="stage" data-photo={`${base}/maria.jpg`} role="img" aria-label="Portrait of Maria shown half as a pencil sketch and half in colour">
             <canvas id="sketchLayer" width="480" height="559"></canvas>
             <canvas id="colorLayer" width="480" height="559"></canvas>
           </div>
-          <figcaption class="cap hand">photo → pencil sketch</figcaption>
+          <figcaption class="cap">photo → pencil sketch</figcaption>
         </div>
         <div class="slider">
           <label for="cut">Sketch</label>
@@ -65,17 +62,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
 
     <section id="work">
-      <div class="sec-head"><h2>Projects</h2><span class="hand">built, and still building</span></div>
+      <div class="sec-head"><h2>Projects</h2></div>
       <div class="grid">
         {projects.map((p) => {
           const Tag = p.href ? 'a' : 'div';
           return (
             <Tag class="card" href={p.href} target={p.href ? '_blank' : undefined} rel={p.href ? 'noopener' : undefined}>
-              <span class:list={['status', { live: p.status === 'live' }]}>{p.status === 'live' ? 'Live' : 'Coming soon'}</span>
               <Thumb kind={p.thumb} image={p.image} alt={`Screenshot of ${p.title}`} />
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+              <div class="ct">
+                <div class="hd"><h3>{p.title}</h3><i aria-hidden="true"></i><span class:list={['status', { live: p.status === 'live' }]}>{p.status === 'live' ? 'Live ↗' : 'Coming soon'}</span></div>
+                <p>{p.description}</p>
+                <div class="tags">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+              </div>
             </Tag>
           );
         })}
@@ -83,7 +81,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section id="experience">
-      <div class="sec-head"><h2>Experience</h2><span class="hand">newest first</span></div>
+      <div class="sec-head"><h2>Experience</h2></div>
       <ol class="tl">
         {experience.map((job) => (
           <li>
@@ -96,7 +94,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
 
     <section id="skills">
-      <div class="sec-head"><h2>Skills</h2><span class="hand">the toolbox</span></div>
+      <div class="sec-head"><h2>Skills</h2></div>
       <div class="skills">
         {skills.map((g) => (
           <div>
@@ -110,12 +108,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <section id="contact" class="contact">
       <div class="c-grid">
         <div>
-          <span class="hand">let's talk</span>
           <h2>Have something worth building?</h2>
           <p>I'm open to conversations about frontend, AI-assisted editing and design systems.</p>
         </div>
         <div class="note">
-          <span class="tape" aria-hidden="true"></span>
           <div class="links">
             <span><b>Email</b> <a href={`mailto:${profile.email}`}>{profile.email}</a></span>
             <a href={profile.linkedin} rel="noopener"><b>LinkedIn</b> {profile.linkedinLabel}</a>
@@ -128,16 +124,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <script>
     import { toGray, renderSketch } from '../scripts/sketch';
-
-    // scroll progress line
-    const prog = document.getElementById('prog')!;
-    const onScroll = () => {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      prog.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
 
     // theme toggle
     const root = document.documentElement;

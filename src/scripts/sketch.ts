@@ -43,8 +43,8 @@ export function renderSketch(
   w: number,
   h: number,
   strength: number,
-  ink: [number, number, number] = [43, 43, 42],
-  paper: [number, number, number] = [246, 242, 234],
+  ink: [number, number, number] = [31, 42, 38],
+  paper: [number, number, number] = [251, 250, 246],
 ): void {
   const n = w * h;
   const inv = new Float32Array(n);
