@@ -119,6 +119,29 @@ div.card{opacity:.8}
 .links span a:hover{text-decoration-thickness:2px}
 footer{padding:36px 0 56px;color:var(--soft);font-family:var(--f-mono);font-size:.72rem}
 
+/* wide layout: full-width bands, two-column projects */
+.stats{border:0;background:var(--bg-2);box-shadow:0 0 0 100vmax var(--bg-2);clip-path:inset(0 -100vmax);padding:30px 0}
+#experience{background:var(--bg-2);box-shadow:0 0 0 100vmax var(--bg-2);clip-path:inset(0 -100vmax);padding-bottom:64px;margin-top:64px}
+#skills{padding-bottom:64px}
+.contact{background:var(--green);color:#fff;box-shadow:0 0 0 100vmax var(--green);clip-path:inset(0 -100vmax);padding:72px 0;margin-top:56px}
+.contact h2{color:#fff}
+.contact p{color:#D5DDD8}
+:root[data-theme="dark"] .contact,:root[data-theme="dark"] .contact{--green:#24413A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .contact{background:#24413A;box-shadow:0 0 0 100vmax #24413A}}
+:root[data-theme="dark"] .contact{background:#24413A;box-shadow:0 0 0 100vmax #24413A}
+@media (min-width:900px){
+  .wrap{max-width:1120px;padding:0 40px}
+  .hero{grid-template-columns:1fr 300px;gap:72px;padding:64px 0 88px}
+  .hero h1{font-size:clamp(2.6rem,5vw,4rem)}
+  .pitch{font-size:1.15rem;max-width:34em}
+  .tl>li{grid-template-columns:200px 1fr}
+  section{padding-top:84px}
+  #experience{margin-top:84px}
+  .contact{padding:84px 0;margin-top:72px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .card:nth-child(2){border-top:1px solid var(--line)}
+  .skills{grid-template-columns:repeat(3,1fr)}
+}
 @media (max-width:700px){
   .hero{grid-template-columns:1fr;gap:30px}
   .portrait{max-width:220px}
@@ -127,5 +150,11 @@ footer{padding:36px 0 56px;color:var(--soft);font-family:var(--f-mono);font-size
   .hd h3{white-space:normal}
   .card{gap:14px}.thumb{width:84px}
   .nav nav{order:3;margin:0;width:100%}
+  .wrap{padding:0 20px}
+  .hero{padding:28px 0 44px}
+  .stats{padding:24px 0}
+  #experience{margin-top:48px;padding-bottom:48px}
+  .contact{padding:56px 0;margin-top:40px}
+  .note{transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
